@@ -87,7 +87,8 @@ commenter le code en français, ne pas supposer qu'il connaît les outils.
     texte (corps, cheveux, barbe, lunettes, saxophone, dab) ; `dessinerAvatar` les
     superpose, avec respiration, clignement, regard et dab. Deux avatars dans
     `etat.avatars` (facultatif, complété par `AVATARS_DEFAUT` via `avatarsDe`), réglés
-    dans `src/ecrans/Avatars.tsx`. Purement décoratifs.
+    dans `src/ecrans/Avatars.tsx`, prénom compris (`nom`, affiché sous chaque avatar à la victoire ;
+    trop petit pour l’île et le mini-jeu). Purement décoratifs.
   - Île et mini-jeu : chacun dans un `<canvas>` de très basse résolution (200 px de
     large pour l'île, ~115 pour le jeu), agrandi par `image-rendering: pixelated`.
     Tout se mesure en « gros pixels » entiers, avec `fillRect`. Motifs en texte dans

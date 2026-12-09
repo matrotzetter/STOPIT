@@ -53,6 +53,10 @@ export default function Avatars({ etat, maj, aller }: Props) {
       {avatars.map((a, i) => (
         <section className="carte" key={i}>
           <Apercu avatar={a} />
+          <label>
+            Prénom
+            <input type="text" maxLength={14} value={a.nom} onChange={(e) => changer(i, { nom: e.target.value })} />
+          </label>
           <div className="couleurs">
             <label>
               Peau

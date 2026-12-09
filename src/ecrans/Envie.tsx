@@ -137,7 +137,10 @@ export default function Envie({ etat, maj, aller }: Props) {
         {/* Tes deux avatars fêtent ça, de part et d'autre du cristal gagné. */}
         <div className="fete" aria-hidden="true">
           {avatarsDe(etat).map((avatar, i) => (
-            <Apercu key={i} avatar={avatar} content decalage={i * 2} />
+            <div key={i}>
+              <Apercu avatar={avatar} content decalage={i * 2} />
+              <p className="discret">{avatar.nom}</p>
+            </div>
           ))}
           <p className="victoire">💎</p>
         </div>
