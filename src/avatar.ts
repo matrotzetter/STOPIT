@@ -268,6 +268,21 @@ export function dessinerAvatar(
   if (a.lunettes) dessiner(CALQUES.lunettes)
   if (a.saxophone && !fitness) dessiner(CALQUES.saxophone) // il pose le sax pendant sa série
   // Une répétition toutes les 0,5 seconde : barre sur les épaules, puis bras tendus.
+  // Jongles : 4 secondes toutes les 10 secondes, sauf pendant le dab ou le fitness.
+  // Le ballon monte et redescend sur le pied droit, une jongle toutes les 0,7 seconde.
+  if (a.foot && !brasOccupes && (!ANIME || (maintenant + 5000) % 10000 < 4000)) {
+    const phase = ANIME ? (maintenant % 700) / 700 : 0 // 0 = posé sur le pied, 0,5 = en haut
+    const bas = 19 - Math.round(8 * Math.sin(Math.PI * phase)) // ligne du bas du ballon
+    // Un ballon blanc à pièce noire, à droite du perso (il déborde de l'image de 16 pixels, c'est voulu).
+    const BALLON = ['.ooo.', 'owwwo', 'ownwo', 'owwwo', '.ooo.']
+    BALLON.forEach((ligne, dy) =>
+      [...ligne].forEach((lettre, dx) => {
+        if (lettre !== '.') pixel(14 + dx, bas - 4 + dy, lettre === 'w' ? '#f4f1ea' : couleurDe[lettre])
+      }),
+    )
+    // Quand le ballon est en bas, le pied droit se lève pour le frapper.
+    if (phase < 0.15 || phase > 0.85) for (const [x, c] of [[12, 'k'], [13, 'k'], [14, 'o']] as const) pixel(x, 18, couleurDe[c])
+  }
   if (fitness && !dab) dessiner(Math.floor(maintenant / 500) % 2 ? CALQUES.barreHaut : CALQUES.barreBas)
   if (dab) dessiner(CALQUES.dab) // en dernier : le bras replié passe devant le visage
 }

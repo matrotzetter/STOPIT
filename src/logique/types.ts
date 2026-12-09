@@ -69,6 +69,8 @@ export interface Avatar {
   dab?: boolean
   /** true : il soulève une barre à disques de temps en temps. */
   fitness?: boolean
+  /** true : il jongle avec un ballon de foot de temps en temps. */
+  foot?: boolean
 }
 
 export interface Etat {
