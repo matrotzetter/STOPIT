@@ -100,6 +100,10 @@ export default function Avatars({ etat, maj, aller }: Props) {
             <input type="checkbox" checked={!!a.dab} onChange={(e) => changer(i, { dab: e.target.checked })} />
             Fait un dab de temps en temps
           </label>
+          <label className="interrupteur">
+            <input type="checkbox" checked={!!a.fitness} onChange={(e) => changer(i, { fitness: e.target.checked })} />
+            Fait du fitness (barre à disques)
+          </label>
         </section>
       ))}
 

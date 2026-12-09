@@ -84,8 +84,8 @@ commenter le code en français, ne pas supposer qu'il connaît les outils.
   État actuel, le seul à connaître :
   - Thème remplacé à l'étape (m), voir plus bas.
   - Avatars (`src/avatar.ts`) : 16 × 21 gros pixels. `CALQUES` décrit chaque calque en
-    texte (corps, cheveux, barbe, lunettes, saxophone, dab) ; `dessinerAvatar` les
-    superpose, avec respiration, clignement, regard et dab. Deux avatars dans
+    texte (corps, cheveux, barbe, lunettes, saxophone, dab, barre de fitness) ; `dessinerAvatar` les
+    superpose, avec respiration, clignement, regard, dab et séries à la barre. Deux avatars dans
     `etat.avatars` (facultatif, complété par `AVATARS_DEFAUT` via `avatarsDe`), réglés
     dans `src/ecrans/Avatars.tsx`, prénom compris (`nom`, affiché sous chaque avatar à la victoire ;
     trop petit pour l’île et le mini-jeu). Purement décoratifs.

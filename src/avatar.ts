@@ -55,7 +55,7 @@ type Calque = [number, string][]
 
 /**
  * Les calques. Lettres : o contour, s peau, c joue, m bouche, p pull, k chaussure,
- * h cheveux, l reflet des cheveux, n noir, g or, G or foncé.
+ * h cheveux, l reflet des cheveux, n noir, g or, G or foncé, a acier, A acier foncé.
  */
 export const CALQUES: Record<string, Calque> = {
   corps: [
@@ -134,10 +134,36 @@ export const CALQUES: Record<string, Calque> = {
     [11, '.oppppppooo.opo.'],
     [12, '..opppo....opo..'],
     [13, '..oppo....opo...'],
+  ],
+  // Le torse sans les bras le long du corps : remplace les lignes 15 à 18 pendant le dab et le fitness.
+  torse: [
     [15, '...oppppppppo...'],
     [16, '...oppppppppo...'],
     [17, '...oppppppppo...'],
     [18, '...oppppppppo...'],
+  ],
+  // Fitness : une barre à disques, posée sur les épaules puis levée au-dessus de la tête (deux images qui alternent).
+  barreBas: [
+    [13, 'A..............A'],
+    [14, 'AsaaaaaaaaaaaasA'],
+    [15, 'A..............A'],
+  ],
+  barreHaut: [
+    [0, 'A..............A'],
+    [1, 'AsaaaaaaaaaaaasA'],
+    [2, 'Ap............pA'],
+    [3, '.p............p.'],
+    [4, '.p............p.'],
+    [5, '.p............p.'],
+    [6, '.p............p.'],
+    [7, '.p............p.'],
+    [8, '.p............p.'],
+    [9, '.p............p.'],
+    [10, '.p............p.'],
+    [11, '.p............p.'],
+    [12, '.p............p.'],
+    [13, '.p............p.'],
+    [14, '.pp..........pp.'],
   ],
   saxophone: [
     [11, '.......nn.......'],
@@ -190,6 +216,8 @@ export function dessinerAvatar(
     n: '#1e1a1c',
     g: '#f0c14b',
     G: '#b8862b',
+    a: '#b4bcc6',
+    A: '#5d6670',
   }
   /** Peint un gros pixel (colonne, ligne). Les lignes au-dessus des pieds suivent la respiration. */
   const pixel = (colonne: number, ligne: number, couleur: string) => {
@@ -210,8 +238,12 @@ export function dessinerAvatar(
   if (a.coiffure === 'milongs' || a.coiffure === 'longs') dessiner(CALQUES[a.coiffure])
   // Le dab dure un peu plus d'une seconde, toutes les 11 secondes environ.
   const dab = a.dab && ANIME && (maintenant + 3000) % 11000 < 1300
-  // Pendant le dab, on ne dessine pas les bras le long du corps (lignes 15 à 18).
-  dessiner(dab ? CALQUES.corps.filter(([ligne]) => ligne < 15 || ligne > 18) : CALQUES.corps)
+  // Une série de développés à la barre : 3 secondes toutes les 9 secondes (sans animations : barre sur les épaules).
+  const fitness = a.fitness && (!ANIME || maintenant % 9000 < 3000)
+  // Pendant le dab ou le fitness, les bras le long du corps (lignes 15 à 18) sont remplacés par le torse seul.
+  const brasOccupes = dab || fitness
+  dessiner(brasOccupes ? CALQUES.corps.filter(([ligne]) => ligne < 15 || ligne > 18) : CALQUES.corps)
+  if (brasOccupes) dessiner(CALQUES.torse)
   if (a.coiffure !== 'chauve') dessiner(CALQUES.cheveux)
   if (a.coiffure === 'chignon') dessiner(CALQUES.chignon)
   if (a.barbe) dessiner(CALQUES.barbe)
@@ -234,6 +266,8 @@ export function dessinerAvatar(
   }
 
   if (a.lunettes) dessiner(CALQUES.lunettes)
-  if (a.saxophone) dessiner(CALQUES.saxophone)
+  if (a.saxophone && !fitness) dessiner(CALQUES.saxophone) // il pose le sax pendant sa série
+  // Une répétition toutes les 0,5 seconde : barre sur les épaules, puis bras tendus.
+  if (fitness && !dab) dessiner(Math.floor(maintenant / 500) % 2 ? CALQUES.barreHaut : CALQUES.barreBas)
   if (dab) dessiner(CALQUES.dab) // en dernier : le bras replié passe devant le visage
 }

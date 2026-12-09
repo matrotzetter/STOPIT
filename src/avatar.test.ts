@@ -24,7 +24,7 @@ describe('dessins en pixels', () => {
       for (const [ligne, texte] of calque) {
         expect(texte).toHaveLength(LARGEUR_AVATAR)
         expect(ligne).toBeLessThan(HAUTEUR_AVATAR)
-        expect(texte).toMatch(/^[.oscmpkhlngG]+$/) // uniquement des lettres qui ont une couleur
+        expect(texte).toMatch(/^[.oscmpkhlngGaA]+$/) // uniquement des lettres qui ont une couleur
       }
     }
   })
